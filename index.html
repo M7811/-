@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام  تسجيل طلاب</title>
+    
+    <!-- ربط ملف CSS الخارجي -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="container" id="app">
+
+        <!-- ========================================================== -->
+        <!--                      شاشة 1: تسجيل الحضور                    -->
+        <!-- ========================================================== -->
+        <div class="screen active" id="screen-login">
+            <div class="icon">📋</div>
+            <h1>تسجيل الحضور</h1>
+            <p class="subtitle">سجل دخولك لتظهر في لوحة التحكم الخاصة بك</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="userName">👤 الاسم الكامل</label>
+                    <input type="text" id="userName" placeholder="أدخل اسمك الثلاثي" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userRole">الدور</label>
+                    <select id="userRole">
+                        <option value="member">طالب</option>
+                        <option value="modir">المدير</option>
+                        <option value="leader">ليدر الدفعة</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">🚀 دخول إلى لوحة التحكم</button>
+            </form>
+
+            <div class="error-message" id="loginError">⚠️ يرجى إدخال اسمك بشكل صحيح</div>
+            <div class="success-message" id="loginSuccess">✅ تم التسجيل بنجاح!</div>
+
+            <!-- عرض المتواجدين حالياً -->
+            <div style="margin-top: 25px; border-top: 2px dashed #e0e0e0; padding-top: 20px;">
+                <p style="font-size: 14px; color: #888; text-align: center;">
+                    👥 المتواجدون الآن (<span id="userCount">0</span>)
+                </p>
+                <ul class="attendance-list" id="attendanceList">
+                    <!-- سيتم إضافتها بواسطة JavaScript -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!--                   شاشة 2: لوحة المودير                       -->
+        <!-- ========================================================== -->
+        <div class="screen" id="screen-modir">
+            <div class="icon">🛡️</div>
+            <h1>لوحة المودير</h1>
+            <p class="subtitle">مرحباً بك في لوحة التحكم الخاصة بالمشرفين</p>
+
+            <div class="info-card">
+                <h3>👋 مرحباً، <span id="modirName">المشرف</span></h3>
+                <p>
+                    <strong>صلاحياتك:</strong><br>
+                    ✅ متابعة حضور الدفعة<br>
+                    ✅ إدارة الأعضاء<br>
+                    ✅ عرض تقارير سريعة<br>
+                    ✅ حذف الأعضاء
+                </p>
+                <span class="badge badge-modir">مودير</span>
+            </div>
+
+            <div style="background: #fff3cd; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                <p style="color: #856404; font-size: 14px;">
+                    📊 <strong>إحصائيات سريعة:</strong><br>
+                    عدد الأعضاء المسجلين: <span id="modirMemberCount">0</span>
+                </p>
+            </div>
+
+            <!-- قائمة الأعضاء للمودير -->
+            <div style="margin-top: 15px;">
+                <p style="font-weight: bold; color: #333;">📋 قائمة الأعضاء:</p>
+                <ul class="attendance-list" id="modirMemberList">
+                    <!-- سيتم تعبئتها بواسطة JavaScript -->
+                </ul>
+            </div>
+
+            <button class="btn btn-warning" onclick="clearAllUsers()">🗑️ مسح جميع الأعضاء</button>
+            <button class="btn btn-danger" onclick="logout()">🚪 تسجيل الخروج</button>
+            <div style="margin-top: 10px;">
+                <button class="btn btn-back" onclick="goToScreen('screen-login')">⬅️ العودة للتسجيل</button>
+            </div>
+        </div>
+
+        <!-- ========================================================== -->
+        <!--                  شاشة 3: لوحة ليدر الدفعة                   -->
+        <!-- ========================================================== -->
+        <div class="screen" id="screen-leader">
+            <div class="icon">⭐</div>
+            <h1>لوحة قائد الدفعة</h1>
+            <p class="subtitle">قيادة الدفعة وإدارة الفريق</p>
+
+            <div class="info-card">
+                <h3>👋 مرحباً، القائد <span id="leaderName">الاسم</span></h3>
+                <p>
+                    <strong>صلاحياتك:</strong><br>
+                    👑 قيادة الدفعة<br>
+                    📢 إعلان التعليمات<br>
+                    📋 متابعة جميع الأعضاء<br>
+                    🗑️ حذف أي عضو
+                </p>
+                <span class="badge badge-leader">قائد الدفعة</span>
+            </div>
+
+            <div style="background: #d1ecf1; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                <p style="color: #0c5460; font-size: 14px;">
+                    📈 <strong>إحصائيات الدفعة:</strong><br>
+                    إجمالي المسجلين: <span id="leaderTotalCount">0</span>
+                </p>
+            </div>
+
+            <!-- قائمة الأعضاء من وجهة نظر القائد -->
+            <div style="margin-top: 15px;">
+                <p style="font-weight: bold; color: #333;">📋 قائمة أعضاء الدفعة:</p>
+                <ul class="attendance-list" id="leaderMemberList">
+                    <!-- سيتم تعبئتها بواسطة JavaScript -->
+                </ul>
+            </div>
+
+            <button class="btn btn-warning" onclick="clearAllUsers()">🗑️ مسح جميع الأعضاء</button>
+            <button class="btn btn-danger" onclick="logout()">🚪 تسجيل الخروج</button>
+            <div style="margin-top: 10px;">
+                <button class="btn btn-back" onclick="goToScreen('screen-login')">⬅️ العودة للتسجيل</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ربط ملف JavaScript الخارجي -->
+    <script src="script.js"></script>
+</body>
+</html>

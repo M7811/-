@@ -1,0 +1,385 @@
+/* ================================================================
+                    style.css - جميع تنسيقات النظام
+   ================================================================ */
+
+/* ===== إعدادات عامة ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tahoma', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== الحاوية الرئيسية ===== */
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 650px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    min-height: 500px;
+}
+
+/* ===== العناوين ===== */
+h1 {
+    color: #333;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* ===== إخفاء/إظهار الشاشات ===== */
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== نموذج التسجيل ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #555;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* ===== الأزرار ===== */
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+}
+
+.btn-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(253, 160, 133, 0.4);
+}
+
+.btn-back {
+    background: #6c757d;
+    width: auto;
+    padding: 10px 25px;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.btn-back:hover {
+    background: #5a6268;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+    width: auto;
+    margin-top: 0;
+    border-radius: 6px;
+}
+
+/* ===== زر الحذف الصغير ===== */
+.btn-danger-sm {
+    background: #f5576c;
+    padding: 6px 12px;
+    font-size: 12px;
+    width: auto;
+    margin-top: 0;
+    border-radius: 6px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-danger-sm:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* ===== بطاقات المعلومات ===== */
+.info-card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    border-right: 5px solid #667eea;
+}
+
+.info-card h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    color: #666;
+    line-height: 1.8;
+}
+
+/* ===== الشارات ===== */
+.badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.badge-modir {
+    background: #f5576c;
+    color: white;
+}
+
+.badge-leader {
+    background: #4facfe;
+    color: white;
+}
+
+/* ===== قائمة المتواجدين ===== */
+.attendance-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+}
+
+.attendance-list li {
+    background: #f8f9fa;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s;
+}
+
+.attendance-list li:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.attendance-list .role-tag {
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 15px;
+    background: #667eea;
+    color: white;
+}
+
+.attendance-list .role-tag.modir {
+    background: #f5576c;
+}
+
+.attendance-list .role-tag.leader {
+    background: #4facfe;
+}
+
+.attendance-list .time-tag {
+    font-size: 11px;
+    color: #999;
+    margin-left: 10px;
+}
+
+/* ===== الأيقونات ===== */
+.icon {
+    font-size: 50px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* ===== رسائل الخطأ والنجاح ===== */
+.error-message {
+    color: #f5576c;
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.success-message {
+    color: #27ae60;
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+    padding: 10px;
+    background: #d4edda;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.success-message.show {
+    display: block;
+}
+
+/* ===== شريط التنقل السريع ===== */
+.quick-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.quick-nav .btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+    min-width: 100px;
+}
+
+/* ===== التوافق مع الجوال ===== */
+@media (max-width: 480px) {
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 22px;
+    }
+    .quick-nav .btn {
+        font-size: 12px;
+        padding: 8px;
+    }
+    .attendance-list li {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+}
+
+/* ===== تنسيقات إضافية للعناوين الداخلية ===== */
+.stat-box {
+    background: #fff3cd;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.stat-box p {
+    color: #856404;
+    font-size: 14px;
+}
+
+.stat-box-leader {
+    background: #d1ecf1;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.stat-box-leader p {
+    color: #0c5460;
+    font-size: 14px;
+}
+
+/* ===== تنسيق قسم القوائم ===== */
+.list-header {
+    font-weight: bold;
+    color: #333;
+    margin-top: 15px;
+}
+
+/* ===== تنسيق الفواصل ===== */
+.divider {
+    margin-top: 25px;
+    border-top: 2px dashed #e0e0e0;
+    padding-top: 20px;
+}
+
+.divider-title {
+    font-size: 14px;
+    color: #888;
+    text-align: center;
+}
